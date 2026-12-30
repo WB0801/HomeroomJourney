@@ -20,3 +20,10 @@
 - GitHub Pages：Settings → Pages → Deploy from a branch → main → /(root)。
 - 网站以 hash 导航，支持仓库子路径。无 Service Worker，避免部署更新时出现旧版本缓存。
 - 未来修改数据结构需保留 schema 版本、向下兼容与已有备份。
+
+## R03 首页测试分支（未发布）
+
+- 旧路由与资料结构不变：`#home/#library/#tasks/#settings`、`homeroom-journey:v1`、schema 1。
+- `home-model.mjs` 仅为展示推导日期；`home-view.js` 与 `home.css` 管理桌面和移动日笺。只有能可靠解释的钟点才用于当天的「下一项」；节次保留原文，不推算钟点。日程不会自动完成。待办没有截止日。
+- 首页模型测试：`node --test tests/home.test.mjs`。离线体验包：`python3 tools/build-preview.py ../r03-preview`。独立 HTML 只含合成资料并使用独立测试 key；网站源码保持原 key。在新端口或独立浏览器资料夹验证，不要连接真实班务资料。
+- 未获另外批准，不合并或部署此分支。若未来正式更新需要撤回，只回退页面代码，不清除浏览器存档。
